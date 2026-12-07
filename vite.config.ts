@@ -2,11 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite'; base: '/Prakriti-Ka-Santulan-Aur-Shiva/',
-
+import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/Prakriti-Ka-Santulan-Aur-Shiva/',
     plugins: [
       react(),
       tailwindcss(),
