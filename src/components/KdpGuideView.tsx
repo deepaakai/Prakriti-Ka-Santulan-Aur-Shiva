@@ -1,4 +1,5 @@
-import { CheckCircle2, Download } from 'lucide-react';
+// KdpGuideView.tsx
+import { CheckCircle2 } from 'lucide-react';
 import type { BookLanguage } from '../types/book';
 import { BOOK_META } from '../data/illustrations';
 import { UI_STRINGS } from '../data/i18n';
@@ -11,7 +12,7 @@ interface KdpGuideViewProps {
   totalSections: number;
   totalWords: number;
   estimatedKdpPages: number;
-  onOpenExport: () => void;
+  onOpenExport?: () => void;
 }
 
 export function KdpGuideView({
@@ -21,7 +22,6 @@ export function KdpGuideView({
   totalSections,
   totalWords,
   estimatedKdpPages,
-  onOpenExport,
 }: KdpGuideViewProps) {
   const g = UI_STRINGS[lang].guide;
   const meta = BOOK_META[lang];
@@ -95,16 +95,8 @@ export function KdpGuideView({
         ))}
       </ol>
 
-      <div className="flex items-center justify-between flex-wrap gap-4 pt-6 border-t border-[#DDD4C3]">
+      <div className="pt-6 border-t border-[#DDD4C3]">
         <p className="text-xs text-[#5C5B54] max-w-xl">{g.tip}</p>
-        <button
-          type="button"
-          onClick={onOpenExport}
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium bg-[#123722] hover:bg-[#0B2616] text-[#F7F3EA] rounded-md transition-colors cursor-pointer"
-        >
-          <Download className="w-4 h-4" />
-          <span>{g.openStudioBtn}</span>
-        </button>
       </div>
     </div>
   );
