@@ -1,3 +1,4 @@
+// App.tsx
 import { useEffect, useMemo, useState } from 'react';
 import { RAW_MANUSCRIPT_HTML } from './data/rawManuscript';
 import { RAW_MANUSCRIPT_EN_HTML } from './data/rawManuscriptEn';
@@ -10,8 +11,6 @@ import { EditorialReader } from './components/EditorialReader';
 import { KindlePreview } from './components/KindlePreview';
 import { PhotoGalleryManager } from './components/PhotoGalleryManager';
 import { KdpGuideView } from './components/KdpGuideView';
-import { KdpExportModal } from './components/KdpExportModal';
-import { PrintableBook } from './components/PrintableBook';
 
 export default function App() {
   const sectionsByLang = useMemo(
@@ -32,7 +31,6 @@ export default function App() {
     hi: BOOK_META.hi.coverUrl,
     en: BOOK_META.en.coverUrl,
   });
-  const [exportOpen, setExportOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const sections = sectionsByLang[lang];
@@ -48,8 +46,8 @@ export default function App() {
     document.documentElement.lang = lang;
     document.title =
       lang === 'en'
-        ? `${BOOK_META.en.title} — Illustrated Bilingual Web eBook & KDP Studio`
-        : `${BOOK_META.hi.title} — सचित्र वेब ई-बुक एवं KDP स्टूडियो`;
+        ? `${BOOK_META.en.title} — Illustrated Bilingual Web eBook`
+        : `${BOOK_META.hi.title} — सचित्र वेब ई-बुक`;
   }, [lang]);
 
   const handleUpdateVisual = (sectionId: string, patch: Partial<ChapterVisual>) => {
@@ -68,7 +66,6 @@ export default function App() {
   };
 
   const handleUploadCustomImage = (sectionId: string, dataUrl: string) => {
-    // Share custom uploaded photographs across both editions so the user doesn't have to upload twice
     setVisualsByLang((prev) => ({
       hi: prev.hi[sectionId]
         ? { ...prev.hi, [sectionId]: { ...prev.hi[sectionId], customImageUrl: dataUrl, enabled: true } }
@@ -105,6 +102,7 @@ export default function App() {
   };
 
   const activeVisualCount = Object.values(visuals).filter((v) => v.enabled).length;
+  const noop = () => {};
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F3EA] text-[#1C201D]">
@@ -115,12 +113,12 @@ export default function App() {
           setActiveView(view);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
-        onOpenExport={() => setExportOpen(true)}
+        onOpenExport={noop}
         mobileMenuOpen={mobileMenuOpen}
         onToggleMobileMenu={() => setMobileMenuOpen((v) => !v)}
       />
 
-      <div className="no-print flex-1">
+      <div className="flex-1">
         {activeView === 'reader' && (
           <EditorialReader
             lang={lang}
@@ -138,7 +136,7 @@ export default function App() {
               setActiveView('kindle');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            onOpenExport={() => setExportOpen(true)}
+            onOpenExport={noop}
             stats={stats}
           />
         )}
@@ -152,7 +150,7 @@ export default function App() {
             onSelectSection={setActiveSectionId}
             visuals={visuals}
             coverUrl={coverUrl}
-            onOpenExport={() => setExportOpen(true)}
+            onOpenExport={noop}
           />
         )}
 
@@ -169,7 +167,7 @@ export default function App() {
             onResetCustomImage={handleResetCustomImage}
             onUpdateVisual={handleUpdateVisual}
             onJumpToChapter={handleJumpToChapter}
-            onOpenExport={() => setExportOpen(true)}
+            onOpenExport={noop}
           />
         )}
 
@@ -181,13 +179,13 @@ export default function App() {
             totalSections={stats.totalSections}
             totalWords={stats.totalWords}
             estimatedKdpPages={stats.estimatedKdpPages}
-            onOpenExport={() => setExportOpen(true)}
+            onOpenExport={noop}
           />
         )}
       </div>
 
       {/* Quiet Editorial Footer */}
-      <footer className="no-print border-t border-[#DDD4C3] bg-[#F3EDE0] mt-12">
+      <footer className="border-t border-[#DDD4C3] bg-[#F3EDE0] mt-12">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5C5B54]">
           <p>
             © 2026 {meta.author} · {meta.title} — {footerUi.editionSuffix}
@@ -207,28 +205,9 @@ export default function App() {
             >
               {footerUi.guideLink}
             </button>
-            <button
-              type="button"
-              onClick={() => setExportOpen(true)}
-              className="font-medium text-[#123722] hover:underline cursor-pointer"
-            >
-              {footerUi.exportLink}
-            </button>
           </div>
         </div>
       </footer>
-
-      <KdpExportModal
-        isOpen={exportOpen}
-        onClose={() => setExportOpen(false)}
-        lang={lang}
-        onChangeLang={setLang}
-        sections={sections}
-        visuals={visuals}
-        coverUrl={coverUrl}
-      />
-
-      <PrintableBook lang={lang} sections={sections} visuals={visuals} coverUrl={coverUrl} />
     </div>
   );
 }
