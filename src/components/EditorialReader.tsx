@@ -1,9 +1,9 @@
+// EditorialReader.tsx
 import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Download,
   Eye,
   EyeOff,
   ImagePlus,
@@ -38,7 +38,7 @@ interface EditorialReaderProps {
   onResetCustomImage: (sectionId: string) => void;
   onUpdateVisual: (sectionId: string, patch: Partial<ChapterVisual>) => void;
   onOpenKindlePreview: () => void;
-  onOpenExport: () => void;
+  onOpenExport?: () => void;
   stats: {
     chapterCount: number;
     totalWords: number;
@@ -80,7 +80,6 @@ export function EditorialReader({
   onResetCustomImage,
   onUpdateVisual,
   onOpenKindlePreview,
-  onOpenExport,
   stats,
 }: EditorialReaderProps) {
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
@@ -442,14 +441,6 @@ export function EditorialReader({
                     </button>
                     <button
                       type="button"
-                      onClick={onOpenExport}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#123722] bg-[#EFE9DC] hover:bg-[#E5DEC9] rounded-md transition-colors whitespace-nowrap cursor-pointer"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>{r.downloadWebEbookCta}</span>
-                    </button>
-                    <button
-                      type="button"
                       onClick={onOpenKindlePreview}
                       className="px-4 py-2.5 text-sm font-medium text-[#454944] hover:text-[#123722] border border-[#DDD4C3] hover:border-[#123722]/40 rounded-md transition-colors whitespace-nowrap cursor-pointer"
                     >
@@ -607,10 +598,10 @@ export function EditorialReader({
                   ) : (
                     <button
                       type="button"
-                      onClick={onOpenExport}
+                      onClick={() => handleSelectAndScroll('title-page')}
                       className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#123722] text-[#F7F3EA] rounded-md cursor-pointer"
                     >
-                      <span>{r.exportFinalCta}</span>
+                      <span>{meta.title}</span>
                     </button>
                   )}
                 </footer>
