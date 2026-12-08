@@ -1,3 +1,4 @@
+// TopBar.tsx
 import { Menu, X } from 'lucide-react';
 import type { AppView, BookLanguage } from '../types/book';
 import { BOOK_META } from '../data/illustrations';
@@ -7,7 +8,7 @@ interface TopBarProps {
   lang: BookLanguage;
   activeView: AppView;
   onChangeView: (view: AppView) => void;
-  onOpenExport: () => void;
+  onOpenExport?: () => void;
   mobileMenuOpen: boolean;
   onToggleMobileMenu: () => void;
 }
@@ -16,7 +17,6 @@ export function TopBar({
   lang,
   activeView,
   onChangeView,
-  onOpenExport,
   mobileMenuOpen,
   onToggleMobileMenu,
 }: TopBarProps) {
@@ -34,7 +34,7 @@ export function TopBar({
   return (
     <header className="no-print sticky top-0 z-40 bg-[#F7F3EA]/95 backdrop-blur-sm border-b border-[#DDD4C3]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Brand Title (single text element) */}
+        {/* Zone 1: Brand Title */}
         <button
           type="button"
           onClick={() => onChangeView('reader')}
@@ -68,22 +68,14 @@ export function TopBar({
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action (+ compact mobile nav toggle) */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenExport}
-            className="px-4 py-2 text-xs sm:text-sm font-medium text-[#F7F3EA] bg-[#123722] hover:bg-[#0C2717] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123722]"
-          >
-            {ui.nav.exportCta}
-          </button>
-
+        {/* Zone 3: Compact Mobile Nav Toggle */}
+        <div className="flex items-center gap-2 shrink-0 md:hidden">
           <button
             type="button"
             onClick={onToggleMobileMenu}
             aria-label={mobileMenuOpen ? ui.nav.closeMenuAria : ui.nav.openMenuAria}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden p-2 text-[#123722] hover:bg-[#EFE9DC] rounded-md transition-colors cursor-pointer"
+            className="p-2 text-[#123722] hover:bg-[#EFE9DC] rounded-md transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
