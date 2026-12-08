@@ -1,3 +1,4 @@
+// KindlePreview.tsx
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
 import type { BookLanguage, BookSection, ChapterVisual, KindleTheme } from '../types/book';
@@ -15,7 +16,7 @@ interface KindlePreviewProps {
   onSelectSection: (sectionId: string) => void;
   visuals: Record<string, ChapterVisual>;
   coverUrl: string;
-  onOpenExport: () => void;
+  onOpenExport?: () => void;
 }
 
 const THEME_STYLES: Record<
@@ -60,7 +61,6 @@ export function KindlePreview({
   onSelectSection,
   visuals,
   coverUrl,
-  onOpenExport,
 }: KindlePreviewProps) {
   const [theme, setTheme] = useState<KindleTheme>('paperwhite');
   const [fontSize, setFontSize] = useState<number>(16);
@@ -167,13 +167,6 @@ export function KindlePreview({
           <div className="text-xs text-[#55574F] space-y-2 pt-3 border-t border-[#E3DBC9]">
             <p className="font-medium text-[#123722]">{ui.renderingNoteTitle}</p>
             <p className="leading-relaxed">{ui.renderingNoteBody}</p>
-            <button
-              type="button"
-              onClick={onOpenExport}
-              className="w-full mt-2 px-3 py-2 text-xs font-medium bg-[#123722] hover:bg-[#0B2616] text-[#F7F3EA] rounded transition-colors cursor-pointer"
-            >
-              {ui.exportBtn}
-            </button>
           </div>
         </aside>
 
