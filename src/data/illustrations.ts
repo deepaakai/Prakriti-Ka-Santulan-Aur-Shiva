@@ -1,3 +1,4 @@
+// illustrations.ts
 import type { BookLanguage, ChapterVisual } from '../types/book';
 
 export interface BookEditionMeta {
@@ -16,7 +17,7 @@ export const BOOK_META: Record<BookLanguage, BookEditionMeta> = {
     title: 'प्रकृति का संतुलन और शिव',
     subtitle: 'विज्ञान, भूगोल और जीवन के अनदेखे नियमों की खुली किताब',
     author: 'Deepaak Kumar',
-    coverUrl: '/assets/aistudio/edited-photo_bf6ffbcd.jpg',
+    coverUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/assets/aistudio/edited-photo_bf6ffbcd.jpg',
     filenamePrefix: 'Prakriti_Ka_Santulan_Aur_Shiv',
     coverFilename: 'Prakriti_Ka_Santulan_Aur_Shiv_Cover.jpg',
   },
@@ -25,7 +26,7 @@ export const BOOK_META: Record<BookLanguage, BookEditionMeta> = {
     title: "Nature's Balance and Shiva",
     subtitle: 'An Open Book of Science, Geography, and the Unseen Laws of Life',
     author: 'Deepaak Kumar',
-    coverUrl: '/assets/aistudio/1000398839-converted_ac910e14.jpg',
+    coverUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/assets/aistudio/1000398839-converted_ac910e14.jpg',
     filenamePrefix: 'Natures_Balance_and_Shiva',
     coverFilename: 'Natures_Balance_and_Shiva_Cover.jpg',
   },
@@ -42,7 +43,7 @@ export const DEFAULT_CHAPTER_VISUALS_HI: Record<string, ChapterVisual> = {
     sectionId: 'prologue',
     figureNumber: 1,
     kind: 'photo',
-    imageUrl: '/src/assets/images/farmer_monsoon_sky_1796662403562.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/farmer_monsoon_sky_1796662403562.jpg',
     caption: 'चित्र 1 · गाँव का किसान और घिरते मानसूनी बादल — बिना किसी ग्रंथ के प्रकृति की खुली किताब।',
     alt: 'खेत की मेड़ पर खड़ा भारतीय किसान आसमान के बदलते बादलों को निहारते हुए',
     marginNote:
@@ -54,7 +55,7 @@ export const DEFAULT_CHAPTER_VISUALS_HI: Record<string, ChapterVisual> = {
     sectionId: 'chapter-1',
     figureNumber: 2,
     kind: 'photo',
-    imageUrl: '/src/assets/images/mango_tree_cosmos_1796662403969.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/mango_tree_cosmos_1796662403969.jpg',
     caption: 'चित्र 2 · प्राचीन आम का वृक्ष और तारों भरा आकाश — एक नन्ही गुठली के डीएनए से ब्रह्मांड के नियमों तक।',
     alt: 'गोधूलि बेला और तारों भरे आकाश के नीचे खड़ा प्राचीन आम का वृक्ष',
     marginNote:
@@ -78,7 +79,7 @@ export const DEFAULT_CHAPTER_VISUALS_HI: Record<string, ChapterVisual> = {
     sectionId: 'chapter-3',
     figureNumber: 4,
     kind: 'photo',
-    imageUrl: '/src/assets/images/himalayan_river_canyon_1796662404774.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/himalayan_river_canyon_1796662404774.jpg',
     caption: 'चित्र 4 · हिमालय की कठोर चट्टानों को काटती नदी की धार — टेक्टोनिक उठान और जल-अपरदन का निरंतर संतुलन।',
     alt: 'हिमालय की गहरी चट्टानी घाटी से होकर बहती फिरोज़ी हिमनदी',
     marginNote:
@@ -102,7 +103,7 @@ export const DEFAULT_CHAPTER_VISUALS_HI: Record<string, ChapterVisual> = {
     sectionId: 'chapter-5',
     figureNumber: 6,
     kind: 'photo',
-    imageUrl: '/src/assets/images/kingfisher_forest_water_1796662406711.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/kingfisher_forest_water_1796662406711.jpg',
     caption: 'चित्र 6 · शांत जल के ऊपर बैठा किंगफ़िशर — प्रकृति के इसी डिकोड किए गए रूप से जापान की बुलेट ट्रेन बनी।',
     alt: 'शांत वन-नदी के ऊपर काई लगी डाल पर बैठा रंगीन किंगफ़िशर पक्षी',
     marginNote:
@@ -126,7 +127,7 @@ export const DEFAULT_CHAPTER_VISUALS_HI: Record<string, ChapterVisual> = {
     sectionId: 'chapter-7',
     figureNumber: 8,
     kind: 'photo',
-    imageUrl: '/src/assets/images/kailash_mist_dawn_1796662407679.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/kailash_mist_dawn_1796662407679.jpg',
     caption: 'चित्र 8 · भोर के कोहरे से उठता कैलाश शिखर — जहाँ मानवीय तकनीक ठिठकती है और सीमा का सम्मान आरंभ होता है।',
     alt: 'सुनहरे भोर के कोहरे और बादलों के ऊपर चमकता पिरामिडनुमा बर्फीला कैलाश पर्वत शिखर',
     marginNote:
@@ -162,7 +163,7 @@ export const DEFAULT_CHAPTER_VISUALS_HI: Record<string, ChapterVisual> = {
     sectionId: 'chapter-10',
     figureNumber: 11,
     kind: 'photo',
-    imageUrl: '/src/assets/images/hands_planting_soil_1796662409048.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/hands_planting_soil_1796662409048.jpg',
     caption: 'चित्र 11 · तकनीक से मिट्टी तक (Code to Soil) — शिखर से सेवा और प्रकृति को लौटाने का पूर्ण वृत्त।',
     alt: 'सूर्योदय के समय नम काली मिट्टी में आम का हरा पौधा रोपते हुए हाथ',
     marginNote:
@@ -177,7 +178,7 @@ export const DEFAULT_CHAPTER_VISUALS_EN: Record<string, ChapterVisual> = {
     sectionId: 'prologue',
     figureNumber: 1,
     kind: 'photo',
-    imageUrl: '/src/assets/images/farmer_monsoon_sky_1796662403562.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/farmer_monsoon_sky_1796662403562.jpg',
     caption: 'Figure 1 · An Indian village farmer reading gathering monsoon clouds — the open book of nature before any scripture.',
     alt: 'An elderly Indian farmer standing beside his field watching dark monsoon clouds gather on the horizon',
     marginNote:
@@ -189,7 +190,7 @@ export const DEFAULT_CHAPTER_VISUALS_EN: Record<string, ChapterVisual> = {
     sectionId: 'chapter-1',
     figureNumber: 2,
     kind: 'photo',
-    imageUrl: '/src/assets/images/mango_tree_cosmos_1796662403969.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/mango_tree_cosmos_1796662403969.jpg',
     caption: 'Figure 2 · An ancient mango tree beneath a starry twilight sky — from a seed’s four-letter DNA script to cosmic fine-tuning.',
     alt: 'Ancient wide-canopy mango tree silhouetted against a twilight sky filled with stars',
     marginNote:
@@ -213,7 +214,7 @@ export const DEFAULT_CHAPTER_VISUALS_EN: Record<string, ChapterVisual> = {
     sectionId: 'chapter-3',
     figureNumber: 4,
     kind: 'photo',
-    imageUrl: '/src/assets/images/himalayan_river_canyon_1796662404774.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/himalayan_river_canyon_1796662404774.jpg',
     caption: 'Figure 4 · A glacial Himalayan river carving through sheer stone — tectonic uplift held in check by patient erosion.',
     alt: 'Turquoise Himalayan river cutting steadily through steep granite canyon walls',
     marginNote:
@@ -237,7 +238,7 @@ export const DEFAULT_CHAPTER_VISUALS_EN: Record<string, ChapterVisual> = {
     sectionId: 'chapter-5',
     figureNumber: 6,
     kind: 'photo',
-    imageUrl: '/src/assets/images/kingfisher_forest_water_1796662406711.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/kingfisher_forest_water_1796662406711.jpg',
     caption: 'Figure 6 · A kingfisher poised above still forest water — the exact natural geometry decoded for Japan’s Shinkansen bullet train.',
     alt: 'Vibrant blue-and-amber kingfisher perched on a mossy branch above calm river water',
     marginNote:
@@ -261,7 +262,7 @@ export const DEFAULT_CHAPTER_VISUALS_EN: Record<string, ChapterVisual> = {
     sectionId: 'chapter-7',
     figureNumber: 8,
     kind: 'photo',
-    imageUrl: '/src/assets/images/kailash_mist_dawn_1796662407679.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/kailash_mist_dawn_1796662407679.jpg',
     caption: 'Figure 8 · Mount Kailash rising through dawn mist — where modern machinery pauses and respect for nature’s boundary begins.',
     alt: 'Snow-clad pyramidal peak of Mount Kailash emerging above golden morning mist',
     marginNote:
@@ -297,7 +298,7 @@ export const DEFAULT_CHAPTER_VISUALS_EN: Record<string, ChapterVisual> = {
     sectionId: 'chapter-10',
     figureNumber: 11,
     kind: 'photo',
-    imageUrl: '/src/assets/images/hands_planting_soil_1796662409048.jpg',
+    imageUrl: '/Prakriti-Ka-Santulan-Aur-Shiva/src/assets/images/hands_planting_soil_1796662409048.jpg',
     caption: 'Figure 11 · From Code to Soil — completing the circle from technological mastery back to humility and stewardship.',
     alt: 'Hands gently planting a young green mango sapling into dark moist earth at sunrise',
     marginNote:
